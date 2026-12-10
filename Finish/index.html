@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#121212" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Velora — Minimalist luxury-streetwear clothing & essentials. Shop Men, Women, Kids, New Arrivals & Accessories." />
+  <title>VELORA — Luxury Streetwear</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAFAFA' font-family='sans-serif' font-weight='700' font-size='36'%3EV%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts: Plus Jakarta Sans, Inter & Cairo (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" id="announcement-bar">
+    <span data-i18n="announcement">COMPLIMENTARY EXPRESS SHIPPING ON ORDERS OVER 2,500 EGP — NEW SEASON DROP LIVE</span>
+  </div>
+
+  <!-- Sticky Top Navigation (Desktop & Mobile Header) -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner container">
+      <!-- Left: Mobile Menu / Brand -->
+      <div class="header-left">
+        <button class="icon-btn mobile-only" id="mobile-menu-btn" aria-label="Open menu">
+          <i data-lucide="menu"></i>
+        </button>
+        <a href="#home" class="brand-logo" data-route="home">VELORA</a>
+      </div>
+
+      <!-- Center: Desktop Mega-Menu Navigation -->
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <div class="nav-item has-mega">
+          <a href="#shop/all" class="nav-link" data-route="shop" data-cat="all" data-i18n="nav_shop">Shop</a>
+          <div class="mega-menu">
+            <div class="mega-menu-inner container">
+              <div class="mega-col">
+                <h4 data-i18n="mega_collections">Collections</h4>
+                <a href="#shop/new" data-route="shop" data-cat="New Arrivals" data-i18n="cat_new">New Arrivals</a>
+                <a href="#shop/men" data-route="shop" data-cat="Men" data-i18n="cat_men">Men</a>
+                <a href="#shop/women" data-route="shop" data-cat="Women" data-i18n="cat_women">Women</a>
+                <a href="#shop/kids" data-route="shop" data-cat="Kids" data-i18n="cat_kids">Kids</a>
+                <a href="#shop/accessories" data-route="shop" data-cat="Accessories" data-i18n="cat_accessories">Accessories</a>
+              </div>
+              <div class="mega-col">
+                <h4 data-i18n="mega_edits">Curated Edits</h4>
+                <a href="#shop/all" data-route="shop" data-sort="bestselling" data-i18n="sort_bestselling">Best Selling</a>
+                <a href="#shop/all" data-route="shop" data-sort="newest" data-i18n="edit_monochrome">Monochrome Drop</a>
+                <a href="#shop/all" data-route="shop" data-cat="Accessories" data-i18n="edit_essentials">Daily Essentials</a>
+              </div>
+              <div class="mega-feature">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" alt="Velora Season Edit" loading="lazy" />
+                <div class="mega-feature-caption">
+                  <span data-i18n="mega_featured_tag">AW26 CAPSULE</span>
+                  <strong data-i18n="mega_featured_title">Architectural Streetwear</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="#shop/new" class="nav-link" data-route="shop" data-cat="New Arrivals" data-i18n="cat_new">New Arrivals</a>
+        <a href="#shop/men" class="nav-link" data-route="shop" data-cat="Men" data-i18n="cat_men">Men</a>
+        <a href="#shop/women" class="nav-link" data-route="shop" data-cat="Women" data-i18n="cat_women">Women</a>
+        <a href="#shop/kids" class="nav-link" data-route="shop" data-cat="Kids" data-i18n="cat_kids">Kids</a>
+        <a href="#shop/accessories" class="nav-link" data-route="shop" data-cat="Accessories" data-i18n="cat_accessories">Accessories</a>
+      </nav>
+
+      <!-- Right: Language, Search, Account, Wishlist, Cart -->
+      <div class="header-actions">
+        <button class="lang-toggle-btn" id="lang-toggle-btn" title="Switch Language / تغيير اللغة">
+          <span id="lang-label">AR</span>
+        </button>
+        <button class="icon-btn desktop-only" id="desktop-search-btn" aria-label="Search">
+          <i data-lucide="search"></i>
+        </button>
+        <button class="icon-btn" id="header-account-btn" aria-label="Account" data-route="profile">
+          <i data-lucide="user"></i>
+          <span class="admin-dot hidden" id="admin-indicator" title="Admin 01010469836"></span>
+        </button>
+        <button class="icon-btn desktop-only" id="header-wishlist-btn" aria-label="Wishlist">
+          <i data-lucide="heart"></i>
+          <span class="badge hidden" id="wishlist-count">0</span>
+        </button>
+        <button class="icon-btn cart-trigger" id="header-cart-btn" aria-label="Shopping Bag">
+          <i data-lucide="shopping-bag"></i>
+          <span class="badge hidden" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-drawer hidden" id="search-drawer">
+      <div class="container search-drawer-inner">
+        <i data-lucide="search" class="search-icon"></i>
+        <input type="search" id="global-search-input" placeholder="Search hoodies, cargos, oversized tees..." data-i18n-placeholder="search_placeholder" autocomplete="off" />
+        <button class="icon-btn" id="close-search-btn" aria-label="Close search">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Out Navigation Drawer -->
+  <div class="drawer-backdrop hidden" id="mobile-nav-backdrop"></div>
+  <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="brand-logo">VELORA</span>
+      <button class="icon-btn" id="close-mobile-nav" aria-label="Close menu"><i data-lucide="x"></i></button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="#home" data-route="home" data-i18n="nav_home">Home</a>
+      <a href="#shop/new" data-route="shop" data-cat="New Arrivals" data-i18n="cat_new">New Arrivals</a>
+      <a href="#shop/men" data-route="shop" data-cat="Men" data-i18n="cat_men">Men</a>
+      <a href="#shop/women" data-route="shop" data-cat="Women" data-i18n="cat_women">Women</a>
+      <a href="#shop/kids" data-route="shop" data-cat="Kids" data-i18n="cat_kids">Kids</a>
+      <a href="#shop/accessories" data-route="shop" data-cat="Accessories" data-i18n="cat_accessories">Accessories</a>
+      <hr />
+      <a href="#profile" data-route="profile" data-i18n="nav_profile">Customer Account</a>
+      <a href="#admin" id="mobile-admin-link" class="hidden accent-link" data-route="admin" data-i18n="nav_admin">Admin Control Panel</a>
+    </div>
+  </aside>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main id="app-main">
+    <!-- ==================== 1. HOME VIEW ==================== -->
+    <section class="view active" id="view-home">
+      <!-- Full-Width Hero Banner -->
+      <div class="hero-section">
+        <div class="hero-media">
+          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1800&q=85" alt="Velora AW26 Luxury Streetwear" class="hero-img" />
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content container">
+          <span class="hero-eyebrow" data-i18n="hero_eyebrow">DROP 04 // ARCHITECTURAL ESSENTIALS</span>
+          <h1 class="hero-title" data-i18n="hero_title">SILENCE IN FORM.<br/>PRECISION IN MOTION.</h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">Heavyweight organic fleece, tailored utility silhouettes, and refined luxury streetwear engineered for everyday dominance.</p>
+          <div class="hero-cta-row">
+            <button class="btn btn-accent btn-lg" data-route="shop" data-cat="all" data-i18n="hero_cta">Shop Collection</button>
+            <button class="btn btn-outline-light btn-lg" data-route="shop" data-cat="New Arrivals" data-i18n="hero_cta_secondary">New Arrivals</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Categories -->
+      <section class="section container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="kicker_explore">EXPLORE DEPARTMENTS</span>
+            <h2 class="section-title" data-i18n="featured_categories">Featured Categories</h2>
+          </div>
+          <a href="#shop/all" class="text-link" data-route="shop" data-cat="all" data-i18n="view_all">View All</a>
+        </div>
+        <div class="categories-strip" id="featured-categories-grid"></div>
+      </section>
+
+      <!-- Trending Now Product Grid -->
+      <section class="section container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="kicker_curated">CURATED SELECTION</span>
+            <h2 class="section-title" data-i18n="trending_now">Trending Now</h2>
+          </div>
+          <a href="#shop/all" class="text-link" data-route="shop" data-sort="bestselling" data-i18n="shop_all">Shop All Pieces</a>
+        </div>
+        <div class="product-grid" id="trending-products-grid"></div>
+      </section>
+
+      <!-- Promotional Banner -->
+      <section class="section container">
+        <div class="promo-banner">
+          <div class="promo-copy">
+            <span class="promo-badge" data-i18n="promo_badge">LIMITED PRIVILEGE</span>
+            <h2 data-i18n="promo_title">Complimentary Express Shipping + 15% Off Your First Order</h2>
+            <p data-i18n="promo_desc">Use code <strong>VELORA15</strong> at checkout or unlock member-only early drops when you register your customer profile.</p>
+            <div class="promo-actions">
+              <button class="btn btn-dark" data-route="shop" data-cat="all" data-i18n="promo_btn">Explore Drop</button>
+              <button class="btn btn-outline" data-route="profile" data-i18n="promo_register">Customer Sign Up</button>
+            </div>
+          </div>
+          <div class="promo-visual">
+            <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=900&q=80" alt="Velora Streetwear Editorial" loading="lazy" />
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== 2. SHOP / CATALOG VIEW ==================== -->
+    <section class="view" id="view-shop">
+      <div class="container shop-container">
+        <!-- Shop Header & Controls -->
+        <div class="shop-top-bar">
+          <div>
+            <span class="section-kicker" data-i18n="kicker_catalog">VELORA ARCHIVE</span>
+            <h1 class="shop-heading" id="shop-page-title" data-i18n="all_products">All Pieces</h1>
+            <p class="shop-count" id="shop-result-count">0 items</p>
+          </div>
+          <div class="shop-controls">
+            <button class="btn btn-outline mobile-only" id="open-mobile-filter-btn">
+              <i data-lucide="sliders-horizontal"></i>
+              <span data-i18n="filters">Filters</span>
+            </button>
+            <div class="sort-wrapper">
+              <label for="sort-select" class="sr-only" data-i18n="sort_by">Sort by</label>
+              <select id="sort-select" class="select-input">
+                <option value="newest" data-i18n="sort_newest">Newest</option>
+                <option value="price-asc" data-i18n="sort_price_low">Price: Low to High</option>
+                <option value="price-desc" data-i18n="sort_price_high">Price: High to Low</option>
+                <option value="bestselling" data-i18n="sort_bestselling">Best Selling</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Category Pills -->
+        <div class="category-pills" id="shop-category-pills"></div>
+
+        <!-- Shop Layout: Desktop Filter Sidebar + Product Grid -->
+        <div class="shop-layout">
+          <aside class="filter-sidebar desktop-only" id="desktop-filter-sidebar"></aside>
+          <div class="shop-grid-wrapper">
+            <div class="product-grid" id="shop-products-grid"></div>
+            <div class="empty-state hidden" id="shop-empty-state">
+              <i data-lucide="package-search"></i>
+              <h3 data-i18n="no_products_title">No pieces match your filters</h3>
+              <p data-i18n="no_products_desc">Try resetting your size, color, or price filters to explore more of the collection.</p>
+              <button class="btn btn-dark" id="reset-filters-btn" data-i18n="reset_filters">Reset Filters</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PRODUCT DETAIL PAGE (PDP) ==================== -->
+    <section class="view" id="view-pdp">
+      <div class="container pdp-container" id="pdp-content"></div>
+      <!-- Related Products -->
+      <section class="section container">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="you_may_like">You May Also Like</h2>
+        </div>
+        <div class="product-grid" id="pdp-related-grid"></div>
+      </section>
+      <!-- Mobile Thumb-Friendly Sticky Add to Cart Bar -->
+      <div class="pdp-sticky-bar mobile-only hidden" id="pdp-sticky-bar">
+        <div class="pdp-sticky-info">
+          <strong id="pdp-sticky-title"></strong>
+          <span id="pdp-sticky-price"></span>
+        </div>
+        <button class="btn btn-accent" id="pdp-sticky-add-btn" data-i18n="add_to_cart">Add to Cart</button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CHECKOUT VIEW ==================== -->
+    <section class="view" id="view-checkout">
+      <div class="container checkout-container">
+        <div class="checkout-header">
+          <button class="text-link back-btn" data-route="shop" data-cat="all">
+            <i data-lucide="arrow-left"></i>
+            <span data-i18n="continue_shopping">Continue Shopping</span>
+          </button>
+          <h1 class="section-title" data-i18n="checkout_title">Express Checkout</h1>
+        </div>
+
+        <div class="checkout-layout" id="checkout-layout">
+          <form class="checkout-form card" id="checkout-form">
+            <h2 class="form-section-title" data-i18n="shipping_details">Shipping Address</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="chk-name" data-i18n="full_name">Full Name</label>
+                <input type="text" id="chk-name" required placeholder="Karim Mansour" />
+              </div>
+              <div class="form-group">
+                <label for="chk-phone" data-i18n="phone_number">Phone Number (Egypt)</label>
+                <input type="tel" id="chk-phone" required placeholder="010xxxxxxxx" />
+              </div>
+              <div class="form-group full-width">
+                <label for="chk-address" data-i18n="street_address">Street Address & Building</label>
+                <input type="text" id="chk-address" required placeholder="14 Zamalek St, Apt 6" />
+              </div>
+              <div class="form-group">
+                <label for="chk-city" data-i18n="city">City / Governorate</label>
+                <input type="text" id="chk-city" required placeholder="Cairo" />
+              </div>
+              <div class="form-group">
+                <label for="chk-notes" data-i18n="delivery_notes">Delivery Notes (Optional)</label>
+                <input type="text" id="chk-notes" placeholder="Call on arrival" />
+              </div>
+            </div>
+
+            <h2 class="form-section-title" data-i18n="payment_method">Payment Method</h2>
+            <div class="payment-options">
+              <label class="payment-card">
+                <input type="radio" name="payment" value="cod" checked />
+                <div>
+                  <strong data-i18n="pay_cod">Cash on Delivery</strong>
+                  <span data-i18n="pay_cod_desc">Pay upon inspection at your doorstep</span>
+                </div>
+              </label>
+              <label class="payment-card">
+                <input type="radio" name="payment" value="wallet" />
+                <div>
+                  <strong data-i18n="pay_wallet">Vodafone Cash / InstaPay</strong>
+                  <span data-i18n="pay_wallet_desc">Instant mobile transfer confirmation</span>
+                </div>
+              </label>
+              <label class="payment-card">
+                <input type="radio" name="payment" value="card" />
+                <div>
+                  <strong data-i18n="pay_card">Credit / Debit Card</strong>
+                  <span data-i18n="pay_card_desc">Visa, Mastercard & Meeza accepted</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="promo-code-row">
+              <input type="text" id="chk-promo" placeholder="Promo code (e.g. VELORA15)" data-i18n-placeholder="promo_placeholder" />
+              <button type="button" class="btn btn-outline" id="apply-promo-btn" data-i18n="apply">Apply</button>
+            </div>
+
+            <button type="submit" class="btn btn-accent btn-lg btn-block" id="place-order-btn" data-i18n="place_order">Place Order</button>
+          </form>
+
+          <aside class="checkout-summary card" id="checkout-summary"></aside>
+        </div>
+
+        <div class="order-success card hidden" id="order-success-box">
+          <div class="success-icon-wrap"><i data-lucide="check-circle-2"></i></div>
+          <h2 data-i18n="order_confirmed">Order Confirmed</h2>
+          <p id="order-success-message"></p>
+          <div class="order-success-actions">
+            <button class="btn btn-dark" data-route="profile" data-i18n="view_orders">View My Orders</button>
+            <button class="btn btn-outline" data-route="shop" data-cat="all" data-i18n="continue_shopping">Continue Shopping</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CUSTOMER AUTH & PROFILE VIEW ==================== -->
+    <section class="view" id="view-profile">
+      <div class="container profile-container" id="profile-container"></div>
+    </section>
+
+    <!-- ==================== 6. SOLE ADMIN CONTROLLER VIEW (01010469836) ==================== -->
+    <section class="view" id="view-admin">
+      <div class="container admin-container" id="admin-container"></div>
+    </section>
+  </main>
+
+  <!-- Newsletter & Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-logo">VELORA</span>
+        <p data-i18n="footer_about">Minimalist luxury streetwear crafted with heavyweight textiles and architectural tailoring.</p>
+        <div class="firebase-status-pill" id="firebase-status-pill">
+          <span class="status-dot"></span>
+          <span>Firebase Connected: velora-bc66e</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4 data-i18n="footer_shop">Shop</h4>
+        <a href="#shop/new" data-route="shop" data-cat="New Arrivals" data-i18n="cat_new">New Arrivals</a>
+        <a href="#shop/men" data-route="shop" data-cat="Men" data-i18n="cat_men">Men</a>
+        <a href="#shop/women" data-route="shop" data-cat="Women" data-i18n="cat_women">Women</a>
+        <a href="#shop/kids" data-route="shop" data-cat="Kids" data-i18n="cat_kids">Kids</a>
+        <a href="#shop/accessories" data-route="shop" data-cat="Accessories" data-i18n="cat_accessories">Accessories</a>
+      </div>
+      <div class="footer-links">
+        <h4 data-i18n="footer_care">Client Services</h4>
+        <a href="#profile" data-route="profile" data-i18n="nav_profile">Customer Account</a>
+        <a href="#" id="footer-size-guide-btn" data-i18n="size_guide">Size Guide</a>
+        <a href="#checkout" data-route="checkout" data-i18n="checkout_title">Express Checkout</a>
+      </div>
+      <div class="footer-newsletter">
+        <h4 data-i18n="newsletter_title">Join the Private List</h4>
+        <p data-i18n="newsletter_desc">Early access to seasonal drops, restocks, and private studio previews.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" id="newsletter-email" required placeholder="you@domain.com" data-i18n-placeholder="email_placeholder" />
+          <button type="submit" class="btn btn-accent" data-i18n="subscribe">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 VELORA STUDIO. <span data-i18n="rights">All rights reserved.</span></span>
+      <span class="footer-admin-note" data-i18n="sole_controller_note">Store Controller: 01010469836</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Sticky Navigation Bar (Android App Feel) -->
+  <nav class="mobile-bottom-nav mobile-only" aria-label="Mobile Navigation">
+    <button class="bottom-nav-item active" data-route="home" data-bottom-nav="home">
+      <i data-lucide="home"></i>
+      <span data-i18n="nav_home">Home</span>
+    </button>
+    <button class="bottom-nav-item" data-route="shop" data-cat="all" data-bottom-nav="shop">
+      <i data-lucide="layout-grid"></i>
+      <span data-i18n="nav_categories">Categories</span>
+    </button>
+    <button class="bottom-nav-item" id="bottom-search-btn" data-bottom-nav="search">
+      <i data-lucide="search"></i>
+      <span data-i18n="nav_search">Search</span>
+    </button>
+    <button class="bottom-nav-item" id="bottom-cart-btn" data-bottom-nav="cart">
+      <i data-lucide="shopping-bag"></i>
+      <span data-i18n="nav_cart">Cart</span>
+      <span class="bottom-badge hidden" id="bottom-cart-count">0</span>
+    </button>
+    <button class="bottom-nav-item" data-route="profile" data-bottom-nav="profile">
+      <i data-lucide="user"></i>
+      <span data-i18n="nav_profile_short">Profile</span>
+    </button>
+  </nav>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div class="drawer-backdrop hidden" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 data-i18n="your_bag">Your Bag</h2>
+      <button class="icon-btn" id="close-cart-btn" aria-label="Close bag"><i data-lucide="x"></i></button>
+    </div>
+    <div class="free-shipping-bar" id="free-shipping-bar">
+      <p id="free-shipping-text"></p>
+      <div class="progress-track"><div class="progress-fill" id="free-shipping-fill"></div></div>
+    </div>
+    <div class="cart-items-list" id="cart-items-list"></div>
+    <div class="cart-drawer-footer" id="cart-drawer-footer">
+      <div class="cart-subtotal-row">
+        <span data-i18n="subtotal">Subtotal</span>
+        <strong id="cart-subtotal">0 EGP</strong>
+      </div>
+      <p class="cart-tax-note" data-i18n="tax_note">Shipping & promo codes calculated at checkout.</p>
+      <button class="btn btn-accent btn-lg btn-block" id="proceed-checkout-btn" data-i18n="checkout_now">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop hidden" id="quick-view-modal">
+    <div class="modal-dialog quick-view-dialog" role="dialog" aria-modal="true">
+      <button class="icon-btn modal-close" id="close-quick-view" aria-label="Close"><i data-lucide="x"></i></button>
+      <div class="quick-view-body" id="quick-view-body"></div>
+    </div>
+  </div>
+
+  <!-- Size Guide Modal -->
+  <div class="modal-backdrop hidden" id="size-guide-modal">
+    <div class="modal-dialog size-guide-dialog" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 data-i18n="size_guide_title">Velora Fit & Size Guide (cm)</h3>
+        <button class="icon-btn" id="close-size-guide" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="size-table-wrap">
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th data-i18n="size">Size</th>
+              <th data-i18n="chest">Chest (cm)</th>
+              <th data-i18n="waist">Waist (cm)</th>
+              <th data-i18n="length">Length (cm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>XS</td><td>96 - 100</td><td>72 - 76</td><td>66</td></tr>
+            <tr><td>S</td><td>101 - 106</td><td>77 - 81</td><td>69</td></tr>
+            <tr><td>M</td><td>107 - 112</td><td>82 - 87</td><td>72</td></tr>
+            <tr><td>L</td><td>113 - 118</td><td>88 - 93</td><td>75</td></tr>
+            <tr><td>XL</td><td>119 - 125</td><td>94 - 100</td><td>78</td></tr>
+            <tr><td>XXL</td><td>126 - 132</td><td>101 - 108</td><td>81</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="size-note" data-i18n="size_guide_note">Velora silhouettes feature a relaxed, architectural drop-shoulder cut. Take your true size for the intended drape.</p>
+    </div>
+  </div>
+
+  <!-- Mobile Filter Bottom Sheet Modal -->
+  <div class="modal-backdrop bottom-sheet-backdrop hidden" id="mobile-filter-modal">
+    <div class="bottom-sheet" role="dialog" aria-modal="true">
+      <div class="bottom-sheet-handle"></div>
+      <div class="modal-head">
+        <h3 data-i18n="filters">Filters</h3>
+        <button class="icon-btn" id="close-mobile-filter" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="bottom-sheet-body" id="mobile-filter-body"></div>
+      <div class="bottom-sheet-footer">
+        <button class="btn btn-outline" id="mobile-reset-filters" data-i18n="reset_filters">Reset</button>
+        <button class="btn btn-accent" id="mobile-apply-filters" data-i18n="apply_filters">Apply Filters</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Zoom Lightbox -->
+  <div class="modal-backdrop hidden" id="zoom-modal">
+    <button class="icon-btn zoom-close" id="close-zoom-modal" aria-label="Close zoom"><i data-lucide="x"></i></button>
+    <img id="zoom-modal-img" src="" alt="Product zoom" />
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

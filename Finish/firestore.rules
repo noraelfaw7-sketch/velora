@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Sole Admin / Controller: 01010469836
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == '01010469836@velora.app' ||
+        request.auth.token.phone_number == '+201010469836' ||
+        request.auth.token.phone_number == '01010469836'
+      );
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read: if isAdmin() || (isSignedIn() && request.auth.uid == userId);
+      allow create: if isSignedIn() && request.auth.uid == userId
+        && (request.resource.data.role == 'customer' || isAdmin());
+      allow update: if isAdmin() || (isSignedIn() && request.auth.uid == userId
+        && request.resource.data.role == resource.data.role);
+      allow delete: if isAdmin();
+    }
+
+    match /orders/{orderId} {
+      allow create: if true;
+      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    match /subscribers/{subId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
